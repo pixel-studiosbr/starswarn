@@ -174,34 +174,25 @@ body:not(.calm) .wave-banner strong{display:inline-block;animation:land .25s ste
     const intro=document.getElementById('pixelIntro');
     const logos=intro.querySelectorAll('img');
     const skip=document.getElementById('pixelIntroSkip');
-    let done=false,timers=[];
-    const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+    let done=false;
+    const timers=[];
     function finish(){
-      if(done)return;done=true;timers.forEach(clearTimeout);
-      document.removeEventListener('keydown',blockKey,true);
-      document.removeEventListener('keyup',blockKey,true);
-      document.getElementById('viewport')?.removeAttribute('inert');
+      if(done)return;
+      done=true;
+      timers.forEach(clearTimeout);
       intro.remove();
       const start=document.getElementById('startButton');
       if(start&&!start.disabled)start.focus({preventScroll:true});
     }
-    function blockKey(e){
-      if(e.type==='keydown'&&['Escape','Enter','Space'].includes(e.code)&&!e.repeat)finish();
-      e.preventDefault();e.stopImmediatePropagation();
-    }
-    document.addEventListener('keydown',blockKey,true);
-    document.addEventListener('keyup',blockKey,true);
     skip.addEventListener('click',finish);
-    function run(){
-      if(done)return;
-      document.getElementById('viewport')?.setAttribute('inert','');
-      skip.focus({preventScroll:true});
-      later(()=>logos[0].classList.remove('is-visible'),1650);
-      later(()=>logos[1].classList.add('is-visible'),2000);
-      later(()=>logos[1].classList.remove('is-visible'),3650);
-      later(finish,4000);
-    }
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+    intro.addEventListener('keydown',e=>{
+      if(['Escape','Enter','Space'].includes(e.code)){e.preventDefault();finish();}
+    });
+    const later=(fn,ms)=>timers.push(setTimeout(()=>{if(!done)fn();},ms));
+    later(()=>logos[0].classList.remove('is-visible'),1650);
+    later(()=>logos[1].classList.add('is-visible'),2000);
+    later(()=>logos[1].classList.remove('is-visible'),3650);
+    later(finish,4000);
   })();
   </script>
 
