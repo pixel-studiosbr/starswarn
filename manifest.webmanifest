@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Star Swarm",
+  "short_name": "Star Swarm",
+  "description": "Arcade espacial procedural — Pixel Studios",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#100a25",
+  "theme_color": "#100a25",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
